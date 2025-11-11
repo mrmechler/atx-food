@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ATX Food — Where to Eat in Austin</title>
+  <meta name="description" content="Curated Austin restaurant picks with smart filters by cuisine, neighborhood, and vibe. Updated regularly." />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <style>
+    :root{
+      --bg:#000000; --card:#12151a; --ink:#ffffff; --muted:#c0c7d0; --line:#2a2f38;
+      --accent:#ff7d1a; --accent-2:#ffd166; --chip:#1f242d;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.25); --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{background-color:var(--bg);}
+    html,body{min-height:100%;height:auto}
+    body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin-inline:auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand img{height:160px;width:auto}
+    @media (max-width:640px){ .brand img{height:110px} }
+    .nav-cta{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#0f1319;color:var(--ink);padding:10px 14px;border-radius:12px}
+    .btn.primary{border-color:transparent;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#000;font-weight:700}
+
+    main, footer, section {background-color: var(--bg);}
+
+    /* Hero / Tagline */
+    .hero{padding:36px 0 22px;background-color:var(--bg);}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:24px}
+    .hero h2{font-size:36px;line-height:1.1;margin:6px 0 12px}
+    .hero h2 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    section{padding:18px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-head h3{margin:0;font-size:22px}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .cards>.card{grid-column:span 6}
+    @media(min-width:720px){.cards>.card{grid-column:span 4}}
+    @media(min-width:1024px){.cards>.card{grid-column:span 3}}
+
+    /* Pills */
+    .filters{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:var(--chip);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;transition:.2s ease all}
+    .chip.active{border-color:var(--accent);background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#000;font-weight:600;box-shadow:0 0 0 3px rgba(255,125,26,.15)}
+
+    /* Cards */
+    .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    .card figure{aspect-ratio:4/3;margin:0;background:#0d1117;position:relative}
+    .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .badge{display:none}
+    .card .content{padding:12px}
+    .title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .title h4{margin:0;font-size:16px}
+    .meta{margin-top:4px;color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{font-size:12px;color:var(--accent-2);background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3);padding:4px 8px;border-radius:999px}
+    .actions{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+    .tiny{font-size:12px;color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid var(--line);margin-top:20px;background-color:var(--bg);}
+    .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px 0;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <!-- Temporary Site Alert -->
+  <div style="
+    background: linear-gradient(90deg,#ff7d1a,#ffd166);
+    color:#000;
+    text-align:center;
+    padding:12px 16px;
+    font-weight:600;
+    font-family:Inter,ui-sans-serif,system-ui;
+    border-bottom:2px solid rgba(0,0,0,0.2);
+  ">
+    Sorry for the construction site — ATXFOOD.COM is in the process of a refresh.
+    In the meantime, you're still able to check out some of the best food in Austin below.
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="atx-food.png" alt="ATX Food logo">
+      </div>
+      <div class="nav-cta">
+        <a class="btn" href="#lists">Overall Picks</a>
+        <a class="btn" href="#all-restaurants">All Restaurants</a>
+        <a class="btn primary" href="https://atxdrinks.com" target="_blank" rel="noopener">Thirsty?</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tagline -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h2>A local's guide to the best food in <span>Austin.</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuisine Pills (updated to your exact list) -->
+    <section class="wrap" id="cuisines">
+      <div class="filters" id="cuisine-chips" role="toolbar" aria-label="Cuisine filters" style="margin-top:8px">
+        <button class="chip active" data-all="true" data-group="cuisine" aria-pressed="true">All</button>
+        <button class="chip" data-chip="cuisine:BBQ" aria-pressed="false">BBQ</button>
+        <button class="chip" data-chip="cuisine:Tacos" aria-pressed="false">Tacos</button>
+        <button class="chip" data-chip="cuisine:Asian-Fusion" aria-pressed="false">Asian-Fusion</button>
+        <button class="chip" data-chip="cuisine:Vietnamese/Pho" aria-pressed="false">Vietnamese/Pho</button>
+        <button class="chip" data-chip="cuisine:Japanese/Sushi" aria-pressed="false">Japanese/Sushi</button>
+        <button class="chip" data-chip="cuisine:Mediterranean" aria-pressed="false">Mediterranean</button>
+        <button class="chip" data-chip="cuisine:Indian" aria-pressed="false">Indian</button>
+        <button class="chip" data-chip="cuisine:Korean" aria-pressed="false">Korean</button>
+        <button class="chip" data-chip="cuisine:Vegan" aria-pressed="false">Vegan</button>
+        <button class="chip" data-chip="cuisine:Pizza" aria-pressed="false">Pizza</button>
+        <button class="chip" data-chip="cuisine:Sandwiches" aria-pressed="false">Sandwiches</button>
+        <button class="chip" data-chip="cuisine:Burgers" aria-pressed="false">Burgers</button>
+        <button class="chip" data-chip="cuisine:Fried Chicken" aria-pressed="false">Fried Chicken</button>
+        <button class="chip" data-chip="cuisine:Steakhouses" aria-pressed="false">Steakhouses</button>
+        <button class="chip" data-chip="cuisine:Mexican/Tex-Mex" aria-pressed="false">Mexican/Tex-Mex</button>
+        <button class="chip" data-chip="cuisine:Breakfast/Brunch" aria-pressed="false">Breakfast/Brunch</button>
+        <button class="chip" data-chip="cuisine:Bagels" aria-pressed="false">Bagels</button>
+        <button class="chip" data-chip="cuisine:Brats" aria-pressed="false">Brats</button>
+        <button class="chip" data-chip="cuisine:Lobster Rolls" aria-pressed="false">Lobster Rolls</button>
+        <button class="chip" data-chip="cuisine:Italian" aria-pressed="false">Italian</button>
+        <button class="chip" data-chip="cuisine:Seafood" aria-pressed="false">Seafood</button>
+        <button class="chip" data-chip="cuisine:Grilled Cheese" aria-pressed="false">Grilled Cheese</button>
+        <button class="chip" data-chip="cuisine:American" aria-pressed="false">American</button>
+        <button class="chip" data-chip="cuisine:Doughnuts" aria-pressed="false">Doughnuts</button>
+        <button class="chip" data-chip="cuisine:Ice Cream" aria-pressed="false">Ice Cream</button>
+        <button class="chip" data-chip="cuisine:Cookies" aria-pressed="false">Cookies</button>
+      </div>
+    </section>
+
+    <!-- Vibe Pills (unchanged) -->
+    <section class="wrap" id="vibes" style="margin-bottom:10px;">
+      <div class="filters" id="vibe-chips" role="toolbar" aria-label="Vibe filters" style="margin-top:8px">
+        <button class="chip active" data-all="true" data-group="vibe" aria-pressed="true">All</button>
+        <button class="chip" data-chip="vibe:Date Night" aria-pressed="false">Date Night</button>
+        <button class="chip" data-chip="vibe:Kid-Friendly" aria-pressed="false">Kid-Friendly</button>
+        <button class="chip" data-chip="vibe:Late Night" aria-pressed="false">Late Night</button>
+        <button class="chip" data-chip="vibe:Patio" aria-pressed="false">Patio</button>
+        <button class="chip" data-chip="vibe:Food Truck" aria-pressed="false">Food Truck</button>
+        <button class="chip" data-chip="vibe:Brunch" aria-pressed="false">Brunch</button>
+        <button class="chip" data-chip="vibe:Business" aria-pressed="false">Business</button>
+        <button class="chip" data-chip="vibe:Classic" aria-pressed="false">Classic</button>
+        <button class="chip" data-chip="vibe:Drinks" aria-pressed="false">Drinks</button>
+        <button class="chip" data-chip="vibe:View" aria-pressed="false">View</button>
+        <button class="chip" data-chip="vibe:Family" aria-pressed="false">Family</button>
+      </div>
+    </section>
+
+    <!-- Overall Picks (your cards with images) -->
+    <section class="wrap" id="lists">
+      <div class="section-head">
+        <h3>Overall Picks</h3>
+      </div>
+      <div class="grid cards" id="cards">
+        <article class="card" data-name="1618 Asian Fusion" data-neighborhood="North Austin" data-cuisine="Asian-Fusion" data-vibe="Date Night Casual" data-dish="Filet Mignon Green Curry">
+          <figure><img src="green-curry.png" alt="Filet Mignon Green Curry" loading="lazy"></figure>
+          <div class="content">
+            <div class="title"><h4>1618 Asian Fusion</h4><span class="tiny">Asian-Fusion</span></div>
+            <div class="meta">Filet Mignon Green Curry — red bell pepper, yellow onion, eggplant, white mushroom, kaffir leaf, coriander, lemongrass</div>
+          </div>
+        </article>
+        <article class="card" data-name="Loro" data-neighborhood="South Lamar" data-cuisine="Asian-Fusion" data-vibe="Patio Casual" data-dish="Malaysian Chicken Bo Ssam">
+          <figure><img src="chicken-bo-ssam.png" alt="Malaysian Chicken Bo Ssam" loading="lazy"></figure>
+          <div class="content">
+            <div class="title"><h4>Loro</h4><span class="tiny">Asian-Fusion</span></div>
+            <div class="meta">Malaysian Chicken Bo Ssam — yellow curry–yuzu vinaigrette, Thai herbs</div>
+          </div>
+        </article>
+        <article class="card" data-name="Taco Flats" data-neighborhood="Burnet" data-cuisine="Tacos Mexican/Tex-Mex" data-vibe="Late Night Casual Kid-Friendly" data-dish="Pirata">
+          <figure><img src="pirata.png" alt="Pirata Taco" loading="lazy"></figure>
+          <div class="content">
+            <div class="title"><h4>Taco Flats</h4><span class="tiny">Tacos</span></div>
+            <div class="meta">Pirata — grilled jack cheese, refried black beans, beef fajita, grilled onion, cilantro</div>
+          </div>
+        </article>
+        <article class="card" data-name="La Barbecue" data-neighborhood="East Austin" data-cuisine="BBQ" data-vibe="Classic Casual Kid-Friendly" data-dish="Fatty Brisket">
+          <figure><img src="brisket.png" alt="Fatty Brisket" loading="lazy"></figure>
+          <div class="content">
+            <div class="title"><h4>La Barbecue</h4><span class="tiny">BBQ</span></div>
+            <div class="meta">Fatty Brisket — pickles & white bread, optional</div>
+          </div>
+        </article>
+        <article class="card" data-name="VIA 313" data-neighborhood="Multiple" data-cuisine="Pizza" data-vibe="Casual Kid-Friendly" data-dish="Half: The Carnivore / Half: The Detroiter">
+          <figure><img src="pizza.png" alt="Half: The Carnivore / Half: The Detroiter" loading="lazy"></figure>
+          <div class="content">
+            <div class="title"><h4>VIA 313</h4><span class="tiny">Pizza</span></div>
+            <div class="meta">Half: The Carnivore / Half: The Detroiter — the move when you can’t decide</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- All Restaurants (COMING SOON placeholders) -->
+    <section class="wrap" id="all-restaurants">
+      <div class="section-head">
+        <h3>All Restaurants</h3>
+      </div>
+      <div class="grid cards" id="all-cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2025 ATXFOOD.COM — Curated by Michael Mechler, Broker Associate | Douglas Elliman Real Estate</div>
+      <div class="tiny">Say thanks by referring your friends and family to him! :)</div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Multi-select filtering (OR within group; AND across cuisine & vibe) ---
+    const active = new Set(); // tokens like "cuisine:BBQ" or "vibe:Date Night"
+    function normalize(s){ return (s||'').toLowerCase(); }
+
+    function getSelected(prefix){
+      return Array.from(active)
+        .filter(t => t.startsWith(prefix + ':'))
+        .map(t => t.split(':')[1].trim().toLowerCase());
+    }
+
+    function applyFilters(){
+      const cuisines = getSelected('cuisine'); // OR within cuisines
+      const vibes    = getSelected('vibe');    // OR within vibes
+      const cards = document.querySelectorAll('#cards .card, #all-cards .card');
+
+      cards.forEach(card=>{
+        const cardCuisine = normalize(card.dataset.cuisine||'');
+        const cardVibe    = normalize(card.dataset.vibe||'');
+
+        const cuisinePass = cuisines.length === 0 || cuisines.some(c => cardCuisine.includes(c));
+        const vibePass    = vibes.length === 0    || vibes.some(v => cardVibe.includes(v));
+
+        card.style.display = (cuisinePass && vibePass) ? '' : 'none';
+      });
+    }
+
+    function clearGroup(prefix){
+      for(const t of Array.from(active)){
+        if(t.startsWith(prefix + ':')) active.delete(t);
+      }
+    }
+    function setAllChipState(container, on){
+      const allBtn = container.querySelector('[data-all="true"]');
+      if(allBtn){
+        allBtn.classList.toggle('active', on);
+        allBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    function deactivateAllSpecific(container){
+      container.querySelectorAll('.chip[data-chip]').forEach(b=>{
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+    }
+
+    function wireChips(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+
+      // ensure "All" starts active
+      setAllChipState(el, true);
+
+      el.addEventListener('click', (e)=>{
+        const allBtn = e.target.closest('.chip[data-all="true"]');
+        const specBtn = e.target.closest('.chip[data-chip]');
+
+        if(allBtn){
+          const group = allBtn.dataset.group; // 'cuisine' or 'vibe'
+          clearGroup(group);
+          deactivateAllSpecific(el);
+          setAllChipState(el, true);
+          applyFilters();
+          return;
+        }
+
+        if(specBtn){
+          const key = specBtn.dataset.chip; // e.g. "cuisine:BBQ"
+          const [prefix] = key.split(':');
+
+          const isActive = specBtn.classList.toggle('active');
+          specBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if(isActive) active.add(key); else active.delete(key);
+
+          const anyOn = el.querySelector('.chip[data-chip].active');
+          setAllChipState(el, !anyOn);
+          if(!anyOn){
+            clearGroup(prefix);
+            setAllChipState(el, true);
+          }
+          applyFilters();
+        }
+      });
+    }
+
+    wireChips('cuisine-chips');
+    wireChips('vibe-chips');
+
+    // ====== ALL RESTAURANTS DATA (normalized cuisine names) ======
+    const ALL = [
+      // BBQ
+      {name:"Micklethwait Craft Meats", cuisine:"BBQ", neighborhood:"East Austin"},
+      {name:"La Barbecue", cuisine:"BBQ", neighborhood:"East Austin"},
+      {name:"Franklin Barbecue", cuisine:"BBQ", neighborhood:"East Austin"},
+      {name:"Terry Black's Barbecue", cuisine:"BBQ", neighborhood:"Barton Springs"},
+      {name:"Black's Barbecue (Austin & Lockhart)", cuisine:"BBQ", neighborhood:"Multiple"},
+      {name:"Smitty's Market (Lockhart)", cuisine:"BBQ", neighborhood:"Lockhart"},
+      {name:"Stiles Switch BBQ", cuisine:"BBQ", neighborhood:"Crestview"},
+      {name:"Southside Market & BBQ", cuisine:"BBQ", neighborhood:"North Austin"},
+      {name:"Valentina's Tex Mex BBQ (Buda)", cuisine:"Mexican/Tex-Mex BBQ", neighborhood:"Buda"},
+      {name:"Cooper's Old Time Pit BBQ", cuisine:"BBQ", neighborhood:"Downtown"},
+
+      // Tacos & Mexican/Tex-Mex
+      {name:"Taco Flats", cuisine:"Tacos", neighborhood:"Burnet"},
+      {name:"Eldorado", cuisine:"Tacos", neighborhood:"East Austin"},
+      {name:"Veracruz", cuisine:"Tacos", neighborhood:"Multiple"},
+      {name:"Guaco Taco", cuisine:"Tacos", neighborhood:"North Austin"},
+      {name:"Tacodeli", cuisine:"Tacos", neighborhood:"Multiple"},
+      {name:"Torchy's", cuisine:"Tacos", neighborhood:"Multiple"},
+      {name:"Suerte", cuisine:"Mexican/Tex-Mex", neighborhood:"East Austin"},
+      {name:"ATX Cocina", cuisine:"Mexican/Tex-Mex", neighborhood:"Downtown"},
+      {name:"La Condesa", cuisine:"Mexican/Tex-Mex", neighborhood:"Downtown"},
+      {name:"Lupe Tortilla", cuisine:"Mexican/Tex-Mex", neighborhood:"Multiple"},
+      {name:"Lichas Cantina", cuisine:"Mexican/Tex-Mex", neighborhood:"East 6th"},
+      {name:"Chuy's", cuisine:"Mexican/Tex-Mex", neighborhood:"Multiple"},
+      {name:"Pappasito's", cuisine:"Mexican/Tex-Mex", neighborhood:"North Austin"},
+      {name:"Trudy's", cuisine:"Mexican/Tex-Mex", neighborhood:"Multiple"},
+      {name:"Matt's El Rancho", cuisine:"Mexican/Tex-Mex", neighborhood:"South Lamar"},
+      {name:"Maudie's", cuisine:"Mexican/Tex-Mex", neighborhood:"Multiple"},
+      {name:"De Nada Cantina", cuisine:"Mexican/Tex-Mex", neighborhood:"East Austin"},
+
+      // Asian-Fusion / Korean / Vietnamese/Pho / Japanese/Sushi
+      {name:"1618 Asian Fusion", cuisine:"Asian-Fusion", neighborhood:"North Austin"},
+      {name:"Loro", cuisine:"Asian-Fusion", neighborhood:"South Lamar"},
+      {name:"East Side King", cuisine:"Asian-Fusion", neighborhood:"Multiple"},
+      {name:"Thai-Kun", cuisine:"Asian-Fusion", neighborhood:"East Austin"},
+      {name:"The Peached Tortilla", cuisine:"Asian-Fusion", neighborhood:"Burnet"},
+      {name:"Chi’Lantro", cuisine:"Korean", neighborhood:"Multiple"},
+      {name:"Pho Van", cuisine:"Vietnamese/Pho", neighborhood:"North Austin"},
+      {name:"Ramen Tatsu-Ya", cuisine:"Japanese/Sushi", neighborhood:"Multiple"},
+
+      // Japanese/Sushi
+      {name:"Uchi", cuisine:"Japanese/Sushi", neighborhood:"South Lamar"},
+      {name:"Uchiko", cuisine:"Japanese/Sushi", neighborhood:"North Lamar"},
+      {name:"Soto", cuisine:"Japanese/Sushi", neighborhood:"South Austin"},
+      {name:"Sushi NiNi", cuisine:"Japanese/Sushi", neighborhood:"North Austin"},
+      {name:"Bar Chi", cuisine:"Japanese/Sushi", neighborhood:"Downtown"},
+
+      // Pizza
+      {name:"VIA 313", cuisine:"Pizza", neighborhood:"Multiple"},
+      {name:"Little Deli & Pizzeria", cuisine:"Pizza", neighborhood:"Crestview"},
+      {name:"Home Slice", cuisine:"Pizza", neighborhood:"South Congress"},
+      {name:"Pinthouse Pizza", cuisine:"Pizza", neighborhood:"Multiple"},
+      {name:"600 Degrees (Georgetown)", cuisine:"Pizza", neighborhood:"Georgetown"},
+      {name:"Slap Box (Round Rock)", cuisine:"Pizza", neighborhood:"Round Rock"},
+
+      // Sandwiches
+      {name:"New World Deli", cuisine:"Sandwiches", neighborhood:"Hyde Park"},
+      {name:"Newk's Eatery", cuisine:"Sandwiches", neighborhood:"North Austin"},
+      {name:"McAlister's Deli", cuisine:"Sandwiches", neighborhood:"Multiple"},
+
+      // Burgers
+      {name:"Wholly Cow", cuisine:"Burgers", neighborhood:"South Austin"},
+      {name:"NADC Burger", cuisine:"Burgers", neighborhood:"North Austin"},
+      {name:"Paperboy", cuisine:"Burgers Breakfast/Brunch", neighborhood:"East Austin"},
+      {name:"Hopdoddy", cuisine:"Burgers", neighborhood:"Multiple"},
+      {name:"Mighty Fine", cuisine:"Burgers", neighborhood:"Multiple"},
+      {name:"Phil's Icehouse", cuisine:"Burgers", neighborhood:"Multiple"},
+
+      // Fried Chicken
+      {name:"Flyrite", cuisine:"Fried Chicken", neighborhood:"Multiple"},
+      {name:"Lucy’s Fried Chicken", cuisine:"Fried Chicken", neighborhood:"Multiple"},
+      {name:"Bird Bird Biscuit", cuisine:"Fried Chicken", neighborhood:"Multiple"},
+      {name:"Tumble22", cuisine:"Fried Chicken", neighborhood:"Multiple"},
+
+      // Steakhouses
+      {name:"J Carver's", cuisine:"Steakhouses", neighborhood:"Downtown"},
+      {name:"Maie Day", cuisine:"Steakhouses", neighborhood:"South Congress"},
+      {name:"III Forks", cuisine:"Steakhouses", neighborhood:"Domain"},
+      {name:"Steiner Ranch Steakhouse", cuisine:"Steakhouses", neighborhood:"Steiner Ranch"},
+      {name:"Deans Italian Steakhouse", cuisine:"Steakhouses", neighborhood:"Downtown"},
+      {name:"Austin Land & Cattle", cuisine:"Steakhouses", neighborhood:"Downtown"},
+      {name:"Fleming's", cuisine:"Steakhouses", neighborhood:"Domain"},
+      {name:"Truluck's", cuisine:"Seafood Steakhouses", neighborhood:"Downtown"},
+      {name:"Eddie V's", cuisine:"Seafood Steakhouses", neighborhood:"Downtown/Arboretum"},
+      {name:"Perry's", cuisine:"Steakhouses", neighborhood:"Downtown/Domain"},
+      {name:"Carve", cuisine:"Steakhouses", neighborhood:"North Austin"},
+      {name:"Bartlett's", cuisine:"Steakhouses", neighborhood:"Anderson Ln"},
+
+      // Breakfast/Brunch & Bagels
+      {name:"Snooze", cuisine:"Breakfast/Brunch", neighborhood:"Multiple"},
+      {name:"Counter Cafe", cuisine:"Breakfast/Brunch", neighborhood:"Multiple"},
+      {name:"Hank’s", cuisine:"Breakfast/Brunch", neighborhood:"East Austin"},
+      {name:"Phoebe’s", cuisine:"Breakfast/Brunch", neighborhood:"Campus"},
+      {name:"Kerbey Lane", cuisine:"Breakfast/Brunch", neighborhood:"Multiple"},
+      {name:"24 Diner", cuisine:"Breakfast/Brunch", neighborhood:"Downtown"},
+      {name:"Biderman’s Deli", cuisine:"Bagels", neighborhood:"Multiple"},
+
+      // Brats
+      {name:"Banger’s", cuisine:"Brats", neighborhood:"Rainey St"},
+      {name:"The Best Wurst", cuisine:"Brats", neighborhood:"6th St"},
+
+      // Lobster Rolls
+      {name:"Garbo’s", cuisine:"Lobster Rolls", neighborhood:"North Austin"},
+      {name:"Dock & Roll", cuisine:"Lobster Rolls", neighborhood:"Food Truck"},
+      {name:"The Happy Lobster", cuisine:"Lobster Rolls", neighborhood:"Food Truck"},
+      {name:"Mason's Famous Lobster Rolls", cuisine:"Lobster Rolls", neighborhood:"Domain"},
+
+      // Italian
+      {name:"Red Ash", cuisine:"Italian", neighborhood:"Downtown"},
+      {name:"Sammie’s", cuisine:"Italian", neighborhood:"Downtown"},
+      {name:"Cipollina", cuisine:"Italian", neighborhood:"West Austin"},
+      {name:"Mandola’s Italian Kitchen", cuisine:"Italian", neighborhood:"Multiple"},
+      {name:"Taverna", cuisine:"Italian", neighborhood:"Downtown"},
+      {name:"North Italia", cuisine:"Italian", neighborhood:"Domain/Downtown"},
+
+      // Seafood
+      {name:"Salt Traders", cuisine:"Seafood", neighborhood:"North Austin"},
+      {name:"Perlas", cuisine:"Seafood", neighborhood:"South Congress"},
+      {name:"Clark’s Oyster Bar", cuisine:"Seafood", neighborhood:"West 6th"},
+      {name:"Pearl & Fin Oyster Bar", cuisine:"Seafood", neighborhood:"North Austin"},
+      {name:"Pappadeaux Seafood Kitchen", cuisine:"Seafood", neighborhood:"North Austin"},
+
+      // Grilled Cheese
+      {name:"Burro Cheese Kitchen", cuisine:"Grilled Cheese", neighborhood:"Multiple"},
+
+      // American
+      {name:"Jack Allen’s Kitchen", cuisine:"American", neighborhood:"Multiple"},
+      {name:"Culinary Dropout", cuisine:"American", neighborhood:"Domain"},
+      {name:"Doc B’s", cuisine:"American", neighborhood:"Domain"},
+      {name:"Jeffrey’s", cuisine:"American", neighborhood:"Clarksville"},
+      {name:"Josephine House", cuisine:"American", neighborhood:"Clarksville"},
+
+      // Sweets
+      {name:"Voodoo Doughnut", cuisine:"Doughnuts", neighborhood:"6th St"},
+      {name:"Gourdough’s", cuisine:"Doughnuts", neighborhood:"South Austin"},
+      {name:"Amy’s Ice Creams", cuisine:"Ice Cream", neighborhood:"Multiple"},
+      {name:"Lick Honest Ice Creams", cuisine:"Ice Cream", neighborhood:"Multiple"},
+      {name:"Zeds", cuisine:"Ice Cream", neighborhood:"North Austin"},
+      {name:"Tiff’s Treats", cuisine:"Cookies", neighborhood:"Multiple"},
+      {name:"Tiny Boxwoods", cuisine:"Cookies", neighborhood:"Austin"}
+    ];
+
+    // Build a card for All Restaurants (COMING SOON image)
+    const COMING_SOON_SRC = "https://placehold.co/800x600?text=COMING+SOON&font=roboto";
+
+    function makeCard(item){
+      const article = document.createElement('article');
+      article.className = 'card';
+      article.dataset.name = item.name;
+      article.dataset.cuisine = item.cuisine;
+      article.dataset.neighborhood = item.neighborhood || '';
+      article.innerHTML = `
+        <figure>
+          <img src="${COMING_SOON_SRC}" alt="COMING SOON — ${item.name}" loading="lazy">
+        </figure>
+        <div class="content">
+          <div class="title">
+            <h4>${item.name}</h4>
+            <span class="tiny">${item.cuisine}</span>
+          </div>
+          <div class="meta">${item.neighborhood || ''}</div>
+        </div>`;
+      return article;
+    }
+
+    // Render All Restaurants
+    const allTarget = document.getElementById('all-cards');
+    function renderAllList(list = ALL){
+      allTarget.innerHTML = '';
+      list.forEach(item => allTarget.appendChild(makeCard(item)));
+    }
+
+    // Initial render & apply current filters
+    renderAllList();
+    applyFilters();
+  </script>
+</body>
+</html>
